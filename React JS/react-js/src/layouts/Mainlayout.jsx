@@ -307,7 +307,49 @@ function MainLayout() {
                     )}
 
                 </div>
-                
+
+
+                {/* ================= CONTEXT API ================= */}
+
+                <div className="sidebar-section">
+
+                    <div
+                        className="section-header"
+                        onClick={() => handleSection("context")}
+                    >
+                        <span>Context API</span>
+
+                        <i
+                            className={
+                                openSection === "context"
+                                    ? "bi bi-chevron-up"
+                                    : "bi bi-chevron-down"
+                            }
+                        ></i>
+                    </div>
+
+                    {openSection === "context" && (
+                        <div className="section-items">
+
+                            <Link to="/context/products">
+                                <i className="bi bi-box-seam"></i>
+                                Products
+                            </Link>
+                            <Link to="/context/wishlist">
+                                <i className="bi bi-heart"></i>
+                                Wishlist
+                            </Link>
+                            <Link to="/context/cart">
+                                <i className="bi bi-cart"></i>
+                                Cart
+                            </Link>
+
+                        </div>
+                    )}
+
+                </div>
+
+
             </div>
 
 

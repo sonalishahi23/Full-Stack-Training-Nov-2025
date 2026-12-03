@@ -1,4 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
+import { WishlistProvider } from "./pages/Context/WishlistContext";
+import { CartProvider } from "./pages/Context/CartContext";
 
 import Home from "./pages/home";
 import StaticPage from "./pages/Assignments/Static";
@@ -38,6 +40,10 @@ import BlogListing from "./pages/AdvanceRouting/BlogListing";
 import BlogDetail from "./pages/AdvanceRouting/BlogDetail";
 import BlogSearch from "./pages/AdvanceRouting/BlogSearch";
 import NotFound from "./pages/AdvanceRouting/NotFound";
+
+import Products from "./pages/Context/Products";
+import Wishlist from "./pages/Context/Wishlist";
+import Cart from "./pages/Context/Cart";
 
 
 const router = createBrowserRouter([
@@ -183,6 +189,18 @@ const router = createBrowserRouter([
                 ]
             },
             {
+                path: "context/products",
+                element: <Products />
+            },
+            {
+                path: "context/wishlist",
+                element: <Wishlist />
+            },
+            {
+                path: "context/cart",
+                element: <Cart />
+            },
+            {
                 path: "*",
                 element: <NotFound />
             }
@@ -194,7 +212,11 @@ const router = createBrowserRouter([
 
 function App() {
     return (
-        <RouterProvider router={router} />
+        <WishlistProvider>
+            <CartProvider>
+                <RouterProvider router={router} />
+            </CartProvider>
+        </WishlistProvider>
     );
 }
 
